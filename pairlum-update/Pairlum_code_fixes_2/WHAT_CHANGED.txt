@@ -1,0 +1,31 @@
+PAIRLUM — CODE FIXES ROUND 2
+Replace these files in apps/web/src (same paths as Pairlum_code_fixes.zip). No new files. Typecheck and production build both pass.
+
+LAUNCH BLOCKER #14 (success page)
+ components/checkout/return-content.tsx, hooks/use-ecommerce-checkout.ts
+ - The bag is cleared and the order summary shown only if this browser really started a checkout. Typing /checkout/success no longer empties the bag.
+ - The page no longer says "Thank you for your order". It says payment is being confirmed, and gives the next steps (receipt from Razorpay, dispatch in 1-2 business days, tracking by email/WhatsApp, WhatsApp link if nothing in 30 minutes).
+ - Shows occasion card, recipient name and printed message the customer chose.
+ - Saved order requests now carry "STATUS: awaiting payment" so unpaid ones are easy to ignore.
+
+COPY (17-24)
+ lib/i18n.tsx (English, Arabic, French), routes/home|shop|cart|gifting|about|product.$handle.tsx, components/about/brand-story.tsx, gifting-content.tsx, lib/addons.ts
+ - "Make Every Gift Feel Personal" now appears once (About page). Hero headline is about the product: "Handbags that arrive ready to give."
+ - One shop button wording: "Shop handbags" (nav says "Shop"; header button now goes to gift options and says "Gift options").
+ - "Gift-ready from ₹0" -> "Gift box included". "Complimentary" / "Free" -> "Free" everywhere.
+ - "Thoughtfully selected", "chosen with care/by hand", "Quality over quantity" removed or rewritten.
+ - "Why Pairlum" is now "With every order" with specific points.
+ - New line in The unboxing explaining why a gift box beats plain packaging.
+ - Founder badge says "Founder's pick"; set brand.founderName in constants/brand.ts to say who. Mercer removed from the founder list.
+
+CODE / ACCESSIBILITY (32-51)
+ - Zoom view traps keyboard focus and returns focus on close (product-gallery.tsx).
+ - Mobile menu has its own close button and closes with Esc (site-header.tsx).
+ - Gallery, cookie banner and success page text now translated (en/ar/fr).
+ - Breadcrumb no longer uppercase/tracked; 10px badge raised to 11px (index.css).
+ - Fonts no longer block page display; the Arabic font loads only for Arabic readers (root.tsx, i18n.tsx).
+ - Exchange-rate request gives up after 4 seconds and uses built-in rates (currency.tsx).
+ - Product photos ask for 400/800 px (grid) and 640/1200 px (gallery) versions (product-grid.tsx, product-gallery.tsx).
+ - Tier-key naming trap documented in lib/addons.ts.
+
+NOT DONE (needs a decision or a bigger job): see the chat message.
